@@ -1,0 +1,97 @@
+{{ header }}{{ column_left }}
+<div id="content" class="payerurl-container">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-payment" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6 col-sm-12">
+        <p><span>Payerurl Crypto Checkout support all fiat currencies<br>Fast, secure and low cost</span></p>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <span id="register-message" class="float-end">{{ text_register_message }} &nbsp;<a href="{{ register_url }}" target="_blank">{{ text_click_here }}</a></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-payment" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="payment_payerurl_status" value="0"/>
+                <input type="checkbox" name="payment_payerurl_status" value="1" id="input-status" class="form-check-input"{% if payment_payerurl_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+              <label for="input-title" class="col-sm-2 col-form-label">{{ entry_title }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="payment_payerurl_title" value="{{ payment_payerurl_title }}" placeholder="{{ entry_title }}" id="input-title" class="form-control"/>
+              </div>
+          </div>
+          <div class="row mb-3">
+              <label for="input-description" class="col-sm-2 col-form-label">{{ entry_description }}</label>
+              <div class="col-sm-10">
+                <textarea name="payment_payerurl_description" cols="80" rows="3" placeholder="{{ entry_description }}" id="input-description" class="form-control" spellcheck="false">{{ payment_payerurl_description }}</textarea>
+              </div>
+          </div>
+          <fieldset>
+            <legend>{{ fieldset_credentials }}</legend>
+            <span class="w-100 float-start text-danger mb-3">Before using this plugin, we are advising to test your credentials</span>
+            <div class="row mb-3">
+                <label for="input-public-key" class="col-sm-2 col-form-label">{{ entry_public_key }}</label>
+                <div class="col-sm-10">
+                  <input type="password" name="payment_payerurl_public_key" value="{{ payment_payerurl_public_key }}" placeholder="{{ entry_public_key }}" id="input-public-key" class="form-control"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="input-secret-key" class="col-sm-2 col-form-label">{{ entry_secret_key }}</label>
+                <div class="col-sm-10">
+                  <input type="password" name="payment_payerurl_secret_key" value="{{ payment_payerurl_secret_key }}" placeholder="{{ entry_secret_key }}" id="input-secret-key" class="form-control"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label"></label>
+              <div class="col-sm-10">
+                <button data-url="{{ test_cred }}" type="button" class="me-3 btn btn-warning payerurl_test_api_creds">{{ text_test_credentials }}</button>
+                <p></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ fieldset_advanced_settings }}</legend>
+            <div class="row mb-3">
+              <label for="input-order-status" class="col-sm-2 col-form-label">{{ entry_order_status }}</label>
+              <div class="col-sm-10">
+                <select name="payment_payerurl_order_status_id" id="input-order-status" class="form-select">
+                  {% for order_status in order_statuses %}
+                    <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_payerurl_order_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-sort-order" class="col-sm-2 col-form-label">{{ entry_sort_order }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="payment_payerurl_sort_order" value="{{ payment_payerurl_sort_order }}" placeholder="{{ entry_sort_order }}" id="input-sort-order" class="form-control"/>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}
