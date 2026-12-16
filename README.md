@@ -76,3 +76,14 @@ Uninstall Plugin
 1. Go to the admin panel left sidebar -> Extensions -> Extensions -> select **'Modules'** from **"choose the extension type"** selection. You will see extensions of all the modules there.Find **'Binance and crypto checkout'** and click **'-'** at the end of the same row to disable it. Then find **'Add ABC Crypto Checkout Menu'** and click **'-'** at end of the row to remove the Binance and crypto checkout menu in the left sidebar.
 2. Go to the admin panel left sidebar -> Extensions -> Extensions -> select **'payments'** from **"choose the extension type"** selection. You will see all payment methods extension there. Find **'Binance and crypto checkout'** and click on **'-'** at end of the same line to disable it.
 3. Go to the admin panel left sidebar -> Extensions -> installer -> file, then seek for **'Binance and crypto checkout for checkout'** then click **'-'** at the end of the same row to disable the Binance and crypto checkout plugin then click on **'Delete symbol'**. to remove the Binance and crypto checkout plugin.
+
+Security
+---
+* The payment callback (`extension/payerurl/payment/payerurl.ipn`) only accepts requests once **both** the API key and the secret key are saved in the extension settings. Until then every callback is rejected, so make sure to save your credentials before enabling the payment method.
+* Callbacks must carry a valid `Authorization: Bearer base64(public_key:signature)` header, where the signature is an HMAC-SHA256 of the callback fields signed with your secret key. Requests that fail this check are rejected with HTTP 400.
+* A callback can only update orders that were placed with **Binance and crypto checkout**. Orders paid with any other payment method are never touched.
+* Select an **Order status** in the extension settings; callbacks are rejected while none is selected.
+* If your server strips the `Authorization` header (some Apache/CGI setups do), add `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1` to your `.htaccess` so callbacks can be verified.
+* To report a security issue, contact the Payerurl team via Telegram [@payerurl](https://t.me/payerurl).
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.

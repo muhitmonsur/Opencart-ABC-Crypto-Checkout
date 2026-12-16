@@ -121,14 +121,41 @@ class Payerurl extends \Opencart\System\Engine\Controller
             goto response;
         }
 
+        // Only act on orders that were placed with this payment method.
+        if (!$this->isPayerurlOrder($order)) {
+            $json = ['status' => 2060, 'message' => 'Order was not placed with this payment method'];
+            $this->response->addHeader('HTTP/1.1 400 Bad request');
+            goto response;
+        }
+
+        $orderStatusId = (int)$this->config->get('payment_payerurl_order_status_id');
+        if ($orderStatusId <= 0) {
+            $json = ['status' => 2010, 'message' => 'Payment gateway is not configured'];
+            $this->response->addHeader('HTTP/1.1 400 Bad request');
+            goto response;
+        }
+
         $comment = $this->comment($data);
-        $this->model_checkout_order->addHistory($data['order_id'], $this->config->get('payment_payerurl_order_status_id'), $comment, true);
+        $this->model_checkout_order->addHistory((int)$order['order_id'], $orderStatusId, $comment, true);
         $this->response->addHeader('HTTP/1.1 200 OK');
         $json = ['status' => 2040, 'message' => 'Order updated successfully'];
 
         response:
         $this->response->addHeader('Content-Type: application/json');
         $this->response->setOutput(json_encode($json));
+    }
+
+    private function isPayerurlOrder($order)
+    {
+        // OpenCart >= 4.0.2 stores payment_method as an array, older 4.0.x as payment_code.
+        $code = '';
+        if (isset($order['payment_method']) && is_array($order['payment_method']) && isset($order['payment_method']['code'])) {
+            $code = (string)$order['payment_method']['code'];
+        } elseif (isset($order['payment_code'])) {
+            $code = (string)$order['payment_code'];
+        }
+
+        return $code === 'payerurl' || strpos($code, 'payerurl.') === 0;
     }
 
     private function comment($data)
